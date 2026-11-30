@@ -89,6 +89,14 @@ p {
   block-size: auto;
 }
 
+/* Images of media entities do the same: the featured image of a blog post
+   (view mode hero, responsive style hero_large, 1300px wide) ran past the
+   column under the right sidebar (node/5461, 30.11.2026). */
+.media img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
 /* Italics only in the text of authors (user decision 05.11.2026): the
    elements italic by default stand upright in the interface, as core's
    emphasis in the administration ("Current revision", "No blocks in this
