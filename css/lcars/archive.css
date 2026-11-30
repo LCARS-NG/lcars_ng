@@ -48,3 +48,50 @@
   font-size: 0.8125rem;
   font-style: normal;
 }
+
+/* A teaser text and an image under and beside the title (view blog, user
+   decision 30.11.2026, variant A): the fields with the wrapper classes
+   lcars-dated-list__text and lcars-dated-list__image. The image takes a third
+   column on the right, as wide as the image when a row of the page has one;
+   rows without an image span it with title and text, so they keep the full
+   width. */
+.lcars-dated-list {
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+}
+
+.lcars-dated-list > li > :nth-child(n + 2):not(.lcars-dated-list__image) {
+  grid-column: 2 / -1;
+}
+
+.lcars-dated-list
+  > li:has(> .lcars-dated-list__image)
+  > :nth-child(n + 2):not(.lcars-dated-list__image) {
+  grid-column: 2;
+}
+
+.lcars-dated-list__text {
+  margin-block-start: 0.125rem;
+  color: var(--lcars-text-soft);
+  font-size: 0.9375rem;
+}
+
+.lcars-dated-list > li > .lcars-dated-list__image {
+  grid-row: 1 / span 2;
+  grid-column: 3;
+  align-self: start;
+  width: 8rem;
+}
+
+.lcars-dated-list__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--lcars-box-radius, 0.5rem);
+}
+
+/* On phones a smaller image, so the title keeps room. */
+@media (max-width: 39.9375rem) {
+  .lcars-dated-list > li > .lcars-dated-list__image {
+    width: 5.5rem;
+  }
+}
