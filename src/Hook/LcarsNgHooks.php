@@ -71,9 +71,16 @@ class LcarsNgHooks {
 
   /**
    * Routes whose tables need more than the golden section of the page.
+   *
+   * The plugins of Metatag (1299px) and Trash (nine columns, 1062px with its
+   * titles squeezed to 131px, user wish 05.12.2026). Tables of core and
+   * modules get the class in preprocessTable(), tables of Views in
+   * preprocessViewsViewTable().
    */
   private const WIDE_TABLE_ROUTES = [
     'metatag.reports_plugins',
+    'trash.admin_content_trash',
+    'trash.admin_content_trash_entity_type',
   ];
 
   /**
@@ -652,6 +659,21 @@ class LcarsNgHooks {
   }
 
   /**
+   * Implements hook_preprocess_views_view_table().
+   *
+   * Tables of Views on the routes of WIDE_TABLE_ROUTES (Trash) get the class
+   * lcars-table-wide, as preprocessTable() gives it to the tables of core and
+   * modules: their page keeps the full width (frame.css), and their titles
+   * take at least 20em (table.css).
+   */
+  #[Hook('preprocess_views_view_table')]
+  public function preprocessViewsViewTable(array &$variables): void {
+    if (in_array($this->routeMatch->getRouteName(), self::WIDE_TABLE_ROUTES, TRUE)) {
+      $variables['attributes']['class'][] = 'lcars-table-wide';
+    }
+  }
+
+  /**
    * Implements hook_preprocess_views_view_field().
    *
    * Dates in the tables of Views pages (Content, Media, Files, Comments, the
@@ -665,12 +687,16 @@ class LcarsNgHooks {
    * date as a tooltip). Dates in blocks (dashboard cards, panels of the right
    * sidebar) stay on one line, as do spans of time ago (member for, last
    * access), which have no " - ".
+   * The views of Trash (trash_node, …) have no page display: the module
+   * builds them in code and renders their default display as the page
+   * (TrashViewBuilder), so they count as pages (05.12.2026; until then Deleted
+   * stood on one line there).
    */
   #[Hook('preprocess_views_view_field')]
   public function preprocessViewsViewField(array &$variables): void {
     $view = $variables['view'];
     if (!in_array($variables['field']->options['id'] ?? NULL, self::TABLE_DATE_FIELDS, TRUE)
-      || $view->display_handler->getPluginId() !== 'page'
+      || ($view->display_handler->getPluginId() !== 'page' && !str_starts_with((string) $view->id(), 'trash_'))
       || $view->style_plugin?->getPluginId() !== 'table') {
       return;
     }
@@ -737,7 +763,8 @@ class LcarsNgHooks {
    * and not on one line with an ellipsis; preprocessViolationReports()).
    * Tables that need more room than the golden section (the plugins of
    * Metatag, 1299px) get the class lcars-table-wide, which keeps their page
-   * at the full width (frame.css).
+   * at the full width (frame.css); so do the tables of Trash, with Views
+   * through preprocessViewsViewTable().
    */
   #[Hook('preprocess_table')]
   public function preprocessTable(array &$variables): void {

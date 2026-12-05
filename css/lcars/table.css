@@ -109,6 +109,15 @@ th {
   white-space: nowrap;
 }
 
+/* Titles in wide tables of the main block (Trash) at least 20em wide (344px):
+   with nine columns the table squeezed them to 131px, a long title took
+   thirteen lines (user wish 05.12.2026). The page takes the full width
+   (frame.css); where it is still too narrow, the table scrolls sideways in
+   its box instead. */
+.block-system-main-block table.lcars-table-wide :is(th, td).views-field-title {
+  min-width: 20em;
+}
+
 /* Titles in these tables at most two lines, then an ellipsis, in a column at
    least 20em wide (260px), so the two lines show about 50 characters; a
    narrower card or panel scrolls the table sideways (user wish 03.11.2026,
