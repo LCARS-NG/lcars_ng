@@ -72,13 +72,17 @@ class LcarsNgHooks {
   /**
    * Routes whose tables need more than the golden section of the page.
    *
-   * The plugins of Metatag (1299px) and Trash (nine columns, 1062px with its
-   * titles squeezed to 131px, user wish 05.12.2026). Tables of core and
-   * modules get the class in preprocessTable(), tables of Views in
-   * preprocessViewsViewTable().
+   * The plugins of Metatag (1299px), Trash (nine columns, 1062px with its
+   * titles squeezed to 131px, user wish 05.12.2026), the overview of the
+   * content (eight columns, 1058px in a box of 894px, Operations cut off)
+   * and its tab of scheduled content (929px; user wish 06.12.2026, "as
+   * Trash"). Tables of core and modules get the class in preprocessTable(),
+   * tables of Views in preprocessViewsViewTable().
    */
   private const WIDE_TABLE_ROUTES = [
     'metatag.reports_plugins',
+    'system.admin_content',
+    'view.scheduler_scheduled_content.overview',
     'trash.admin_content_trash',
     'trash.admin_content_trash_entity_type',
   ];
@@ -661,7 +665,8 @@ class LcarsNgHooks {
   /**
    * Implements hook_preprocess_views_view_table().
    *
-   * Tables of Views on the routes of WIDE_TABLE_ROUTES (Trash) get the class
+   * Tables of Views on the routes of WIDE_TABLE_ROUTES (Content, Scheduled
+   * content, Trash) get the class
    * lcars-table-wide, as preprocessTable() gives it to the tables of core and
    * modules: their page keeps the full width (frame.css), and their titles
    * take at least 20em (table.css).

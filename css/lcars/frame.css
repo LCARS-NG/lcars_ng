@@ -251,7 +251,8 @@
    Wide stay the permissions of all roles (948px), the list of views
    (988px), tables marked as wide in preprocess_table and
    preprocess_views_view_table (the plugins of Metatag, 1299px; Trash,
-   nine columns, since 05.12.2026), the dashboard, the Views UI and Layout Builder; nodes
+   nine columns, since 05.12.2026; the overview of the content, 1058px, and
+   its scheduled content, 929px, since 06.12.2026), the dashboard, the Views UI and Layout Builder; nodes
    and their forms keep the rule above. A form beside a table (URL aliases)
    takes this rule, not the one of the forms: 40rem left its table 30px too
    narrow. The exceptions stand in :where(), so the rule beside the right

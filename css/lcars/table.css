@@ -109,7 +109,8 @@ th {
   white-space: nowrap;
 }
 
-/* Titles in wide tables of the main block (Trash) at least 20em wide (344px):
+/* Titles in wide tables of the main block (Trash, Content, Scheduled
+   content) at least 20em wide (344px):
    with nine columns the table squeezed them to 131px, a long title took
    thirteen lines (user wish 05.12.2026). The page takes the full width
    (frame.css); where it is still too narrow, the table scrolls sideways in
