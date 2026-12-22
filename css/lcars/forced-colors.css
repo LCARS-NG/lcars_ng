@@ -43,6 +43,8 @@
   .select_button,
   .lcars-button,
   .tabs a,
+  .view-media-library .views-display-link,
+  .js-media-library-item.views-row > span > a,
   .pager__item a,
   .pager__item.is-active:not(:has(a)),
   html .vertical-tabs__menu-item,

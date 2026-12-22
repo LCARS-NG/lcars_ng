@@ -1,0 +1,33 @@
+/**
+ * @file
+ * LCARS-NG: suggestions of jQuery UI's autocomplete.
+ *
+ * As the suggestions of the tag fields (tagify.css; user decision
+ * 22.12.2026): the ground of the page, the font of the text, names as typed,
+ * the active line as selected table rows. jQuery UI's theme sets a white list
+ * in Arial, which the links of the theme turned into capitals, as wide as its
+ * longest line.
+ */
+
+.ui-autocomplete.ui-menu {
+  max-inline-size: min(40rem, 92vw);
+  color: var(--lcars-text);
+  border: 1px solid var(--lcars-sidebar);
+  background: var(--lcars-space);
+  font-family: var(--lcars-font);
+}
+
+.ui-autocomplete.ui-menu .ui-menu-item-wrapper {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  text-transform: none;
+  color: var(--lcars-text);
+  overflow-wrap: anywhere;
+}
+
+.ui-autocomplete.ui-menu .ui-menu-item-wrapper.ui-state-active {
+  margin: 0;
+  color: var(--lcars-text);
+  border: 0;
+  background: var(--lcars-row-highlight);
+}

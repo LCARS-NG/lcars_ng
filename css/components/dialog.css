@@ -66,6 +66,15 @@
   color: var(--lcars-link-hover);
 }
 
+/* Behind modal dialogs: jQuery UI's theme only lays a light gray at 30 % over
+   the page, below the bars of the Navigation module. Until 22.12.2026 Claro's
+   jQuery UI theme set these values, attached by gin_toolbar. */
+.ui-widget-overlay.ui-front {
+  z-index: 1259; /* one below .ui-dialog */
+  opacity: 0.7;
+  background: #232429;
+}
+
 @media all and (max-width: 48em) {
   /* 768px */
   .ui-dialog {

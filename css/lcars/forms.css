@@ -330,8 +330,9 @@ fieldset {
    lighter than the page, in the blue of the cards (--lcars-card-bg, 8 %;
    labels at 6.6:1; user decision 20.11.2026, variant B of 5, 8, 12 and 16 %;
    until then without a face). The login panel keeps its own outlines
-   (login.css). */
-.tabs a {
+   (login.css). "Grid" and "Table" of the media library too (22.12.2026). */
+.tabs a,
+.view-media-library .views-display-link {
   padding: 0.35em 1.4em 0.5em;
   color: var(--lcars-link);
   border: 1px solid var(--lcars-field-border);
@@ -342,14 +343,17 @@ fieldset {
 }
 
 .tabs a:hover,
-.tabs a:focus {
+.tabs a:focus,
+.view-media-library .views-display-link:hover,
+.view-media-library .views-display-link:focus {
   color: var(--lcars-link-hover);
   border-color: var(--lcars-frame);
   background: var(--lcars-card-bg);
 }
 
 .tabs .is-active a,
-.tabs a.is-active {
+.tabs a.is-active,
+.view-media-library .views-display-link.is-active {
   color: var(--lcars-on-color);
   border-color: var(--lcars-button-active);
   background: var(--lcars-button-active);

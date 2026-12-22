@@ -53,6 +53,7 @@
     '.system-themes-list .theme-selector',
     '.lcars-files > .field__items',
     '.lcars-teaser-cards .views-row',
+    '.js-media-library-item.views-row',
   ].join(', ');
 
   /**

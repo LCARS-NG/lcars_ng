@@ -12,6 +12,8 @@ libraries-extend:
     - lcars_ng/user
   user/drupal.user.permissions:
     - lcars_ng/permissions
+  core/drupal.autocomplete:
+    - lcars_ng/autocomplete
   core/drupal.dropbutton:
     - lcars_ng/dropbutton
   core/drupal.dialog:
@@ -43,6 +45,10 @@ libraries-extend:
     - lcars_ng/klaro
   content_moderation/content_moderation:
     - lcars_ng/moderation
+  media_library/view:
+    - lcars_ng/media-library
+  media_library/widget:
+    - lcars_ng/media-library
   node/drupal.node.preview:
     - lcars_ng/node-preview
   system/status.report:

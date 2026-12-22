@@ -198,6 +198,14 @@ node-preview:
   css:
     theme:
       css/lcars/node-preview.css: {  }
+autocomplete:
+  css:
+    theme:
+      css/lcars/autocomplete.css: {  }
+media-library:
+  css:
+    theme:
+      css/lcars/media-library.css: {  }
 moderation:
   css:
     theme:
