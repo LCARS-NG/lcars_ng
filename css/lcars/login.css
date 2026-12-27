@@ -144,16 +144,30 @@
   margin-block-end: 1.5rem;
 }
 
+/* All text of the content card in the narrow font of the buttons and tabs:
+   labels, the text in the fields, hints and the link to reset the password
+   (user wish 27.12.2026; was --lcars-font). The labels need their own rule,
+   as forms.css sets their font. */
+.lcars-login__panel .region-content,
+.lcars-login__form,
+.lcars-login__panel .form-item label {
+  font-family: var(--lcars-font-label);
+}
+
 /* In the blue of the name above (user decision 28.10.2026; was
-   --lcars-text-dim, white). */
+   --lcars-text-dim, white). No wider than 22rem, so a slogan as long as
+   "Library Computer Access/Retrieval System Next Generation" takes two lines
+   on wide screens as well (user decision 27.12.2026). */
 .lcars-login__panel .site-slogan {
   --lcars-italic: normal;
   --lcars-value: currentColor;
 
+  max-inline-size: 22rem;
   text-transform: uppercase;
   color: var(--lcars-sidebar);
   font-size: 0.75rem;
   margin-block: -0.25rem 0;
+  margin-inline: auto;
   font-style: normal;
 }
 
@@ -244,6 +258,14 @@
   display: block;
   margin-block-end: 0.25em;
   color: var(--lcars-sidebar);
+}
+
+/* Log in and reset password: the labels as far above their fields as the
+   hint for the reset stands below its field, 22px from the capitals to the
+   line of the field (user wishes 27.12.2026, first the reset form only; was
+   8px). */
+.lcars-login__panel :is(.user-login-form, .user-pass) .form-item label {
+  margin-block-end: 1.15em;
 }
 
 .lcars-login__panel .form-required::after {
