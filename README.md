@@ -236,7 +236,10 @@ page background), so that the interface stays in the background. The setting
 visitors: #579df9 (6.31:1) with *Medium*, #a7d4ff (11.21:1) with *High*. With
 *As the system*, the default, each visitor gets High by turning on more
 contrast in the settings of their system. A sub-theme can still set the
-tokens in `css/lcars/tokens.css` to colors of its own.
+tokens in `css/lcars/tokens.css` to colors of its own. A module can set the
+level per user: a `data-lcars-contrast` attribute (`standard`, `medium` or
+`high`) that its `hook_preprocess_html()` sets on `html_attributes` takes
+precedence over the setting; it has to add the cache context it depends on.
 
 **How do I get syntax highlighting in code blocks?**
 LCARS-NG colors the classes `hl-comment` and `hl-value` of the PHP library

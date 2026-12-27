@@ -277,6 +277,14 @@
   color: var(--lcars-sidebar);
 }
 
+/* The hint of the reset form in the text font again and in the size of the
+   field descriptions (forms.css; user wishes 27.12.2026): the narrow font of
+   the card is for labels, fields and links. */
+.lcars-login__panel .user-pass p {
+  font-family: var(--lcars-font);
+  font-size: 0.875em;
+}
+
 /* Hints in the other forms of the panel (register, reset password) stay
    visible, in the size of forms.css (user decision 29.10.2026, variant A,
    #23); the login form drops its hint, which repeats the label. */
@@ -315,6 +323,14 @@
 
 .lcars-login__panel button.shwpd.eye-open {
   mask-image: url(../../images/icons/view-password-eye-open.svg);
+}
+
+/* The module pulls the eye 2em into the field, more than the eye is wide:
+   the line got 8px too narrow, and the centred password field stood 4px
+   right of the field above. The rest as margin on the other side, so the eye
+   takes no room in the line (user decision 27.12.2026). */
+.lcars-login__panel button.shwpd {
+  margin-inline-end: calc(2em - var(--lcars-target));
 }
 
 /* Submit in the size of the LCARS button component (pill), centred without
@@ -369,6 +385,20 @@
   background: none;
 }
 
-.lcars-login__links {
-  font-size: 0.875rem;
+/* The link to reset the password as the tab that leads there on the account
+   pages: outline, size and colors as the tabs above and in forms.css (user
+   wish 27.12.2026; was a plain link of 0.875rem). */
+.lcars-login__links a {
+  display: inline-block;
+  padding: 0.35em 1.4em 0.5em;
+  color: var(--lcars-link);
+  border: var(--lcars-box-border-width) solid var(--lcars-box-border-color);
+  border-radius: 0.625rem;
+  font-weight: bold;
+}
+
+.lcars-login__links a:hover,
+.lcars-login__links a:focus {
+  color: var(--lcars-link-hover);
+  border-color: var(--lcars-frame);
 }

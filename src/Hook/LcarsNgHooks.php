@@ -306,9 +306,10 @@ class LcarsNgHooks {
     }
     // Contrast (css/lcars/tokens.css, #34): Medium and High for all visitors,
     // Standard never more. As the system sets nothing: there High follows
-    // the setting for more contrast of each visitor's system.
+    // the setting for more contrast of each visitor's system. A level that a
+    // module set before, such as one chosen by the user, stays.
     $contrast = $this->themeSettings->getSetting('contrast') ?? 'system';
-    if ($contrast !== 'system') {
+    if ($contrast !== 'system' && !$variables['html_attributes']->hasAttribute('data-lcars-contrast')) {
       $variables['html_attributes']->setAttribute('data-lcars-contrast', $contrast);
     }
     // Notice for browsers too old for the theme (html.html.twig,
