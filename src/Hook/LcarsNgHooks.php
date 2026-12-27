@@ -1110,7 +1110,7 @@ class LcarsNgHooks {
       'system' => ['#description' => $this->t('Standard, or High for visitors whose system asks for more contrast.')],
       'standard' => ['#description' => $this->t('The frame and its texts in a quiet steel blue.')],
       'medium' => ['#description' => $this->t('The frame and its texts in a lighter blue, the lines of boxes and fields lighter.')],
-      'high' => ['#description' => $this->t('The frame and its texts in light blue, the buttons lighter still, the title bars in gold.')],
+      'high' => ['#description' => $this->t('The frame and its texts in light blue, the buttons lighter still, focus rings and accents in gold.')],
       '#config_target' => 'lcars_ng.settings:contrast',
     ];
     $form['lcars_ng']['generated_user_pictures'] = [
