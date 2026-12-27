@@ -19,11 +19,11 @@
 %}
 {% embed 'lcars_ng:panel' with {
   attributes: attributes.addClass(classes),
-  label: label,
+  label,
   color: 'sidebar',
   block_content: content,
-  title_prefix: title_prefix,
-  title_suffix: title_suffix,
+  title_prefix,
+  title_suffix,
 } only %}
   {% block content %}
     {{ title_prefix }}

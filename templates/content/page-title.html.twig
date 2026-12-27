@@ -25,7 +25,7 @@
 {{ title_prefix }}
 {% if title %}
   {# The title cuts into a bar, as #page-title in the Drupal 6 theme LCNG. #}
-  <div{{ create_attribute({'class': ['lcars-title', title_hidden ? 'visually-hidden']}) }}>
+  <div{{ create_attribute({class: ['lcars-title', title_hidden ? 'visually-hidden']}) }}>
     <{{ tag }}{{ title_attributes.addClass('page-title') }}>{{ title }}</{{ tag }}>
   </div>
 {% endif %}

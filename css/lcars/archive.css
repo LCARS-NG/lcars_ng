@@ -63,9 +63,7 @@
   grid-column: 2 / -1;
 }
 
-.lcars-dated-list
-  > li:has(> .lcars-dated-list__image)
-  > :nth-child(n + 2):not(.lcars-dated-list__image) {
+.lcars-dated-list > li:has(> .lcars-dated-list__image) > :nth-child(n + 2):not(.lcars-dated-list__image) {
   grid-column: 2;
 }
 
